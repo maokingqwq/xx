@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.bwie.express.mapper.NoticeMapper">
+    <select id="noticeList" resultType="com.bwie.common.domain.Notice">
+        select  * from t_notice n left join t_type t on n.id=t.id
+        <where>
+            <if test="status!='' and status!=''">
+                and n.status=#{status}
+            </if>
+            <if test="noticeName!=null and notice!=''">
+                and n.notice_name=#{noticeName}
+            </if>
+        </where>
+
+    </select>
+</mapper>

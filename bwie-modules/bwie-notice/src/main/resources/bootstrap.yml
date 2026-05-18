@@ -1,0 +1,56 @@
+# Tomcat
+server:
+  port: 9002
+# Spring
+spring:
+  main:
+    allow-circular-references: true
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+  kafka:
+    bootstrap-servers: 115.190.250.214:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    consumer:
+      group-id: bw-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      enable-auto-commit: true
+    listener:
+      ack-mode: batch
+  application:
+    # 应用名称
+    name: bwie-user
+  profiles:
+    # 环境配置
+    active: dev
+  cloud:
+    nacos:
+      discovery:
+        # 服务注册地址
+        server-addr: 115.190.250.214:8848
+        namespace: 767f80f2-1928-464f-9317-b5ecb8e5e281
+      config:
+        # 配置中心地址
+        server-addr: 115.190.250.214:8848
+        namespace: 767f80f2-1928-464f-9317-b5ecb8e5e281
+        # 配置文件格式
+        file-extension: yml
+        # 共享配置
+        shared-configs:
+          - application-${spring.profiles.active}.${spring.cloud.nacos.config.file-extension}
+easy-es:
+  compatible: true # 兼容模式开关,默认为false,若您的es客户端版本小于8.x,务必设置为true才可正常使用,8.x及以上则可忽略此项配置
+  enable: true #默认为true,若为false则认为不启用本框架
+  address : 115.190.250.214:9200 # es的连接地址,必须含端口 若为集群,则可以用逗号隔开 例如:127.0.0.1:9200,127.0.0.2:9200
+  username: elastic #若无 则可省略此行配置
+  password: WG7WVmuNMtM4GwNYkyWH #若无 则可省略此行配置
+oss:
+  end-point: oss-cn-shanghai.aliyuncs.com
+  access-key-id: LTAI5tF7WJ81d2gMMUfd8TpJ
+  access-key-secret: Vu7AFEgjYeFQZ0R9IgayIbTenGGZYO
+  bucket-name: bwie-2308
+  access-pre: https://bwie-2308.oss-cn-shanghai.aliyuncs.com/  

@@ -1,0 +1,4 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+  com.bwie.common.handler.GlobalExceptionHandler,\
+  com.bwie.common.config.RedisConfig,\
+  com.bwie.common.utils.RedisLockTool
